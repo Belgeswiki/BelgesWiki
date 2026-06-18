@@ -1,0 +1,1967 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BelgesWiki — L'encyclopédie belge libre</title>
+<style>
+  :root {
+    --noir: #1a1a1a;
+    --gris-fonce: #3d3d3d;
+    --gris-moyen: #7a7a7a;
+    --gris-clair: #c8c8c8;
+    --gris-bg: #f6f6f6;
+    --blanc: #ffffff;
+    --rouge-belge: #c0392b;
+    --jaune-belge: #f39c12;
+    --bleu-lien: #0645ad;
+    --bleu-lien-hover: #0b0080;
+    --bleu-lien-visite: #6b4e8c;
+    --vert-valide: #27ae60;
+    --orange-en-attente: #e67e22;
+    --bordure: #a7a7a7;
+    --bordure-legere: #e0e0e0;
+    --bg-staff: #1a1a2e;
+    --accent-staff: #e94560;
+    --bg-nav: #f8f9fa;
+    --font-main: Georgia, 'Times New Roman', serif;
+    --font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-main);
+    font-size: 14px;
+    color: var(--noir);
+    background: var(--blanc);
+    line-height: 1.6;
+  }
+
+  /* ====== HEADER ====== */
+  #header {
+    background: var(--blanc);
+    border-bottom: 1px solid var(--bordure);
+    padding: 0;
+  }
+
+  #header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 8px 16px;
+  }
+
+  #logo-zone {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  #logo-img {
+    width: 50px;
+    height: 50px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #logo-img svg { width: 50px; height: 50px; }
+
+  #logo-text h1 {
+    font-family: var(--font-main);
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--noir);
+    letter-spacing: -0.5px;
+  }
+
+  #logo-text p {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    color: var(--gris-moyen);
+    letter-spacing: 0.3px;
+  }
+
+  #header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+  }
+
+  #header-right a {
+    color: var(--bleu-lien);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  #header-right a:hover { text-decoration: underline; }
+
+  #user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn {
+    font-family: var(--font-ui);
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 2px;
+    border: 1px solid var(--bordure);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    background: var(--blanc);
+    color: var(--noir);
+  }
+  .btn:hover { background: var(--gris-bg); }
+  .btn-primary {
+    background: var(--rouge-belge);
+    color: var(--blanc);
+    border-color: var(--rouge-belge);
+  }
+  .btn-primary:hover { background: #a93226; }
+  .btn-green {
+    background: var(--vert-valide);
+    color: var(--blanc);
+    border-color: var(--vert-valide);
+  }
+  .btn-green:hover { background: #229954; }
+
+  /* ====== SEARCH BAR ====== */
+  #search-bar {
+    background: var(--bg-nav);
+    border-bottom: 1px solid var(--bordure-legere);
+    padding: 6px 0;
+  }
+
+  #search-form {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  #search-input {
+    flex: 1;
+    max-width: 500px;
+    padding: 6px 10px;
+    border: 1px solid var(--bordure);
+    border-radius: 2px;
+    font-family: var(--font-ui);
+    font-size: 14px;
+    background: var(--blanc);
+  }
+  #search-input:focus { outline: 2px solid var(--bleu-lien); border-color: var(--bleu-lien); }
+
+  #search-btn {
+    padding: 6px 14px;
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 13px;
+  }
+  #search-btn:hover { background: var(--gris-bg); }
+
+  /* ====== NAV TABS ====== */
+  #nav-tabs {
+    background: var(--blanc);
+    border-bottom: 1px solid var(--bordure);
+  }
+
+  #nav-tabs-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    gap: 0;
+    align-items: flex-end;
+  }
+
+  .nav-tab {
+    padding: 6px 14px 5px;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 2px 2px 0 0;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--bleu-lien);
+    background: transparent;
+    margin-bottom: -1px;
+    position: relative;
+    top: 1px;
+  }
+  .nav-tab:hover { background: var(--gris-bg); text-decoration: underline; }
+  .nav-tab.active {
+    background: var(--blanc);
+    border-color: var(--bordure);
+    color: var(--noir);
+    font-weight: normal;
+  }
+
+  /* ====== LAYOUT ====== */
+  #main-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    padding: 16px;
+    min-height: calc(100vh - 200px);
+  }
+
+  #sidebar {
+    width: 180px;
+    flex-shrink: 0;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    padding-right: 16px;
+  }
+
+  .sidebar-section {
+    margin-bottom: 16px;
+  }
+
+  .sidebar-title {
+    font-weight: bold;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gris-fonce);
+    padding: 4px 0;
+    border-bottom: 1px solid var(--bordure-legere);
+    margin-bottom: 6px;
+  }
+
+  .sidebar-link {
+    display: block;
+    color: var(--bleu-lien);
+    text-decoration: none;
+    padding: 2px 0;
+    cursor: pointer;
+  }
+  .sidebar-link:hover { text-decoration: underline; }
+
+  #content {
+    flex: 1;
+    min-width: 0;
+    padding-left: 16px;
+    border-left: 1px solid var(--bordure-legere);
+  }
+
+  /* ====== ARTICLE ====== */
+  #article-title {
+    font-family: var(--font-main);
+    font-size: 28px;
+    font-weight: normal;
+    border-bottom: 1px solid var(--bordure);
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+    color: var(--noir);
+  }
+
+  #article-body h2 {
+    font-family: var(--font-main);
+    font-size: 20px;
+    font-weight: normal;
+    border-bottom: 1px solid var(--bordure-legere);
+    padding-bottom: 2px;
+    margin: 16px 0 8px;
+  }
+
+  #article-body h3 {
+    font-size: 16px;
+    margin: 12px 0 6px;
+  }
+
+  #article-body p {
+    margin-bottom: 10px;
+    text-align: justify;
+  }
+
+  #article-body img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 8px auto;
+  }
+
+  .infobox {
+    float: right;
+    clear: right;
+    border: 1px solid var(--bordure);
+    padding: 8px;
+    margin: 0 0 16px 16px;
+    width: 260px;
+    background: var(--gris-bg);
+    font-size: 13px;
+    font-family: var(--font-ui);
+  }
+  .infobox-title {
+    background: var(--gris-clair);
+    text-align: center;
+    font-weight: bold;
+    padding: 4px;
+    margin: -8px -8px 8px;
+    font-size: 14px;
+  }
+  .infobox table { width: 100%; }
+  .infobox td { padding: 2px 4px; vertical-align: top; }
+  .infobox td:first-child { font-weight: bold; width: 40%; }
+
+  /* ====== PAGES ====== */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ====== MODALS ====== */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--blanc);
+    border: 1px solid var(--bordure);
+    border-radius: 4px;
+    padding: 24px;
+    min-width: 360px;
+    max-width: 520px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal h2 {
+    font-family: var(--font-main);
+    font-size: 20px;
+    margin-bottom: 16px;
+    font-weight: normal;
+    border-bottom: 1px solid var(--bordure-legere);
+    padding-bottom: 8px;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    margin-bottom: 4px;
+    font-weight: bold;
+    color: var(--gris-fonce);
+  }
+
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid var(--bordure);
+    border-radius: 2px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    background: var(--blanc);
+  }
+  .form-group input:focus, .form-group textarea:focus {
+    outline: 2px solid var(--bleu-lien);
+    border-color: var(--bleu-lien);
+  }
+
+  .form-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .error-msg {
+    color: var(--rouge-belge);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  .modal-footer {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--bordure-legere);
+  }
+
+  /* ====== EDITOR ====== */
+  #editor-container {
+    border: 1px solid var(--bordure);
+    border-radius: 2px;
+  }
+
+  #editor-toolbar {
+    background: var(--gris-bg);
+    border-bottom: 1px solid var(--bordure);
+    padding: 6px 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+
+  .toolbar-btn {
+    padding: 3px 8px;
+    border: 1px solid var(--bordure);
+    background: var(--blanc);
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: var(--font-ui);
+    min-width: 28px;
+    text-align: center;
+  }
+  .toolbar-btn:hover { background: var(--gris-clair); }
+
+  .toolbar-sep {
+    width: 1px;
+    height: 20px;
+    background: var(--bordure);
+    margin: 0 4px;
+  }
+
+  #editor-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--bordure);
+  }
+
+  .editor-tab {
+    padding: 6px 16px;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    border-right: 1px solid var(--bordure);
+    background: var(--gris-bg);
+    color: var(--bleu-lien);
+  }
+  .editor-tab.active {
+    background: var(--blanc);
+    color: var(--noir);
+    font-weight: bold;
+  }
+
+  #editor-visual, #editor-html {
+    min-height: 300px;
+    padding: 12px;
+    font-size: 14px;
+    font-family: var(--font-main);
+    line-height: 1.6;
+    outline: none;
+    width: 100%;
+  }
+
+  #editor-visual { display: block; }
+  #editor-html {
+    display: none;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    background: #1e1e1e;
+    color: #d4d4d4;
+    white-space: pre;
+    overflow-x: auto;
+    resize: vertical;
+    border: none;
+  }
+
+  #editor-preview {
+    display: none;
+    padding: 12px;
+    min-height: 300px;
+    border-top: 2px solid var(--bordure-legere);
+  }
+
+  /* ====== STAFF PANEL ====== */
+  #staff-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--bg-staff);
+    color: var(--blanc);
+    border: none;
+    border-radius: 50%;
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
+  }
+  #staff-btn:hover { transform: scale(1.1); }
+
+  #staff-panel {
+    position: fixed;
+    right: 0;
+    top: 0;
+    height: 100vh;
+    width: 520px;
+    background: var(--bg-staff);
+    color: var(--blanc);
+    z-index: 950;
+    transform: translateX(100%);
+    transition: transform 0.3s;
+    overflow-y: auto;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.5);
+  }
+  #staff-panel.open { transform: translateX(0); }
+
+  #staff-panel h2 {
+    font-family: var(--font-ui);
+    font-size: 18px;
+    padding: 20px;
+    background: linear-gradient(135deg, #16213e, #0f3460);
+    border-bottom: 2px solid var(--accent-staff);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  #staff-auth {
+    padding: 24px;
+  }
+
+  #staff-code-input {
+    font-size: 24px;
+    letter-spacing: 8px;
+    text-align: center;
+    width: 100%;
+    background: #16213e;
+    border: 1px solid #0f3460;
+    color: var(--blanc);
+    padding: 12px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+  }
+
+  .submission-card {
+    background: #16213e;
+    border: 1px solid #0f3460;
+    border-left: 3px solid var(--accent-staff);
+    border-radius: 4px;
+    padding: 14px;
+    margin: 12px 20px;
+  }
+
+  .submission-card h4 {
+    font-family: var(--font-ui);
+    color: var(--blanc);
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .submission-card p {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: #a0a0c0;
+    margin-bottom: 8px;
+  }
+
+  .submission-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .btn-staff {
+    padding: 4px 10px;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: bold;
+  }
+  .btn-accept { background: var(--vert-valide); color: var(--blanc); }
+  .btn-reject { background: var(--rouge-belge); color: var(--blanc); }
+  .btn-edit-staff { background: var(--jaune-belge); color: var(--blanc); }
+
+  /* ====== HISTORY ====== */
+  .history-entry {
+    border-bottom: 1px solid var(--bordure-legere);
+    padding: 8px 0;
+    font-family: var(--font-ui);
+    font-size: 13px;
+  }
+
+  .history-entry .date { color: var(--gris-moyen); font-size: 12px; }
+  .history-entry .user { color: var(--bleu-lien); }
+  .history-entry .comment { color: var(--gris-fonce); font-style: italic; }
+
+  /* ====== NOTIFICATIONS ====== */
+  #toast {
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    background: var(--noir);
+    color: var(--blanc);
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+    pointer-events: none;
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  #toast.success { border-left: 4px solid var(--vert-valide); }
+  #toast.error { border-left: 4px solid var(--rouge-belge); }
+  #toast.info { border-left: 4px solid var(--bleu-lien); }
+
+  /* ====== HOME PAGE ====== */
+  #home-welcome {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  #home-main { flex: 1; }
+  #home-stats {
+    width: 220px;
+    background: var(--gris-bg);
+    border: 1px solid var(--bordure-legere);
+    padding: 14px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    border-radius: 2px;
+  }
+
+  #home-stats h3 {
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    color: var(--gris-fonce);
+  }
+
+  .stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--bordure-legere);
+  }
+  .stat-num { font-weight: bold; color: var(--rouge-belge); }
+
+  .home-section {
+    margin-bottom: 20px;
+    border: 1px solid var(--bordure-legere);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .home-section-title {
+    background: var(--gris-bg);
+    border-bottom: 1px solid var(--bordure-legere);
+    padding: 8px 14px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--gris-fonce);
+  }
+
+  .home-section-body { padding: 12px 14px; font-size: 13px; font-family: var(--font-ui); }
+
+  .article-link {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--bordure-legere);
+    color: var(--bleu-lien);
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .article-link:hover { background: var(--gris-bg); text-decoration: underline; }
+  .article-link:last-child { border-bottom: none; }
+
+  .badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-family: var(--font-ui);
+  }
+  .badge-pending { background: #fff3cd; color: #856404; border: 1px solid #ffc107; }
+  .badge-published { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+
+  /* ====== IMAGE UPLOAD ====== */
+  .upload-zone {
+    border: 2px dashed var(--bordure);
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 4px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    color: var(--gris-moyen);
+    background: var(--gris-bg);
+    transition: border-color 0.2s;
+  }
+  .upload-zone:hover { border-color: var(--bleu-lien); color: var(--bleu-lien); }
+  .upload-zone input[type=file] { display: none; }
+
+  /* ====== FOOTER ====== */
+  #footer {
+    background: var(--gris-bg);
+    border-top: 1px solid var(--bordure);
+    padding: 16px;
+    text-align: center;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--gris-moyen);
+    margin-top: 32px;
+  }
+
+  #footer a { color: var(--bleu-lien); text-decoration: none; }
+
+  /* ====== SEARCH RESULTS ====== */
+  .search-result-item {
+    border-bottom: 1px solid var(--bordure-legere);
+    padding: 12px 0;
+  }
+  .search-result-item h3 {
+    font-size: 18px;
+    color: var(--bleu-lien);
+    cursor: pointer;
+    margin-bottom: 4px;
+  }
+  .search-result-item h3:hover { text-decoration: underline; }
+  .search-result-item p { font-size: 13px; color: var(--gris-fonce); }
+
+  /* ====== EDIT INLINE ====== */
+  #edit-page {
+    display: none;
+  }
+
+  #edit-summary-input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--bordure);
+    border-radius: 2px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    margin-top: 4px;
+  }
+
+  /* ====== TABLE OF CONTENTS ====== */
+  #toc {
+    border: 1px solid var(--bordure-legere);
+    background: var(--gris-bg);
+    padding: 12px 16px;
+    display: inline-block;
+    margin: 8px 0 16px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    min-width: 200px;
+  }
+
+  #toc-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  #toc ol { padding-left: 18px; }
+  #toc li { padding: 2px 0; }
+  #toc a { color: var(--bleu-lien); text-decoration: none; }
+  #toc a:hover { text-decoration: underline; }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    #sidebar { display: none; }
+    #home-welcome { flex-direction: column; }
+    #staff-panel { width: 100%; }
+    #main-layout { padding: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ====== HEADER ====== -->
+<div id="header">
+  <div id="header-inner">
+    <div id="logo-zone" onclick="showPage('home')">
+      <div id="logo-img">
+        <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="25" cy="25" r="23" stroke="#a7a7a7" stroke-width="1.5"/>
+          <path d="M2 25 Q12 15 25 25 Q38 35 48 25" stroke="#c0392b" stroke-width="1.5" fill="none"/>
+          <path d="M2 25 Q12 35 25 25 Q38 15 48 25" stroke="#1a1a1a" stroke-width="1.5" fill="none"/>
+          <path d="M25 2 Q20 12 25 25 Q30 38 25 48" stroke="#f39c12" stroke-width="1.5" fill="none"/>
+          <circle cx="25" cy="25" r="4" fill="#c0392b"/>
+          <text x="25" y="14" text-anchor="middle" font-size="7" fill="#1a1a1a" font-family="Georgia" font-weight="bold">BW</text>
+        </svg>
+      </div>
+      <div id="logo-text">
+        <h1>BelgesWiki</h1>
+        <p>L'encyclopédie belge libre</p>
+      </div>
+    </div>
+    <div id="header-right">
+      <div id="user-info">
+        <!-- Dynamiquement mis à jour -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== SEARCH BAR ====== -->
+<div id="search-bar">
+  <div id="search-form">
+    <input type="text" id="search-input" placeholder="Rechercher dans BelgesWiki..." autocomplete="off"/>
+    <button id="search-btn" onclick="doSearch()">🔍 Rechercher</button>
+    <button class="btn btn-primary" onclick="openCreatePage()" id="btn-create-page" style="display:none">+ Créer une page</button>
+  </div>
+</div>
+
+<!-- ====== NAV TABS ====== -->
+<div id="nav-tabs">
+  <div id="nav-tabs-inner" id="page-tabs">
+    <!-- Tabs dynamiques selon contexte -->
+  </div>
+</div>
+
+<!-- ====== MAIN LAYOUT ====== -->
+<div id="main-layout">
+  <div id="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Navigation</div>
+      <a class="sidebar-link" onclick="showPage('home')">🏠 Accueil</a>
+      <a class="sidebar-link" onclick="showPage('search-results'); document.getElementById('search-input').value=''; renderAllPages()">📚 Toutes les pages</a>
+      <a class="sidebar-link" onclick="openCreatePage()">✏️ Créer une page</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Communauté</div>
+      <a class="sidebar-link" onclick="showPage('home')">🇧🇪 Portail Belgique</a>
+      <a class="sidebar-link" onclick="showPage('home')">📝 Pages récentes</a>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title" style="color:var(--rouge-belge)">Thématiques</div>
+      <a class="sidebar-link">🏛️ Histoire</a>
+      <a class="sidebar-link">🎨 Culture</a>
+      <a class="sidebar-link">🍺 Gastronomie</a>
+      <a class="sidebar-link">⚽ Sport</a>
+      <a class="sidebar-link">🏙️ Villes</a>
+    </div>
+  </div>
+
+  <div id="content">
+    <!-- HOME PAGE -->
+    <div id="page-home" class="page active">
+      <div id="home-welcome">
+        <div id="home-main">
+          <h1 id="article-title" style="border-bottom:3px solid var(--rouge-belge); margin-bottom:14px">
+            Bienvenue sur BelgesWiki
+          </h1>
+          <div id="article-body">
+            <p>
+              <b>BelgesWiki</b> est l'encyclopédie belge libre, rédigée collaborativement par ses utilisateurs.
+              Elle couvre l'histoire, la culture, la gastronomie, les personnalités et tous les aspects de la Belgique et de sa vie.
+            </p>
+            <p>
+              Toute personne disposant d'un compte peut <b>créer ou modifier des articles</b>. Les contributions sont soumises à la validation du staff avant publication.
+            </p>
+            <div style="background:#fff9e6;border:1px solid #f39c12;border-left:4px solid #f39c12;padding:10px 14px;border-radius:2px;font-family:var(--font-ui);font-size:13px;margin:12px 0">
+              🇧🇪 <b>Conseil du jour :</b> La Belgique compte trois communautés linguistiques : française, flamande et germanophone.
+            </div>
+          </div>
+        </div>
+        <div id="home-stats">
+          <h3>Statistiques</h3>
+          <div class="stat-item"><span>Articles publiés</span><span class="stat-num" id="stat-published">0</span></div>
+          <div class="stat-item"><span>En attente</span><span class="stat-num" id="stat-pending">0</span></div>
+          <div class="stat-item"><span>Contributeurs</span><span class="stat-num" id="stat-users">0</span></div>
+          <div style="margin-top:12px;font-size:12px;color:var(--gris-moyen)">
+            Rejoignez la communauté et contribuez à l'encyclopédie belge !
+          </div>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="home-section-title">📰 Articles récents</div>
+        <div class="home-section-body" id="home-recent-list">
+          <p style="color:var(--gris-moyen);text-align:center;padding:20px 0">Aucun article publié pour l'instant. Soyez le premier à contribuer !</p>
+        </div>
+      </div>
+
+      <div class="home-section">
+        <div class="home-section-title">📖 Comment contribuer ?</div>
+        <div class="home-section-body">
+          <ol style="padding-left:20px;line-height:2">
+            <li>Créez un compte gratuit avec un pseudonyme et un mot de passe</li>
+            <li>Cliquez sur « + Créer une page » ou modifiez un article existant</li>
+            <li>Utilisez l'éditeur visuel ou le mode HTML selon votre préférence</li>
+            <li>Soumettez votre article — il sera relu par le staff</li>
+            <li>Après validation, votre article est publié !</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEARCH RESULTS PAGE -->
+    <div id="page-search-results" class="page">
+      <h1 id="article-title" id="search-results-title">Résultats de recherche</h1>
+      <div id="search-results-body"></div>
+    </div>
+
+    <!-- ARTICLE VIEW PAGE -->
+    <div id="page-article" class="page">
+      <h1 id="view-article-title" style="border-bottom:1px solid var(--bordure);padding-bottom:6px;margin-bottom:12px;font-family:var(--font-main);font-size:28px;font-weight:normal"></h1>
+      <div id="view-article-status" style="margin-bottom:10px"></div>
+      <div id="view-article-body"></div>
+    </div>
+
+    <!-- EDIT PAGE -->
+    <div id="page-edit" class="page">
+      <h1 id="article-title" id="edit-page-title" style="font-family:var(--font-main);font-size:24px;font-weight:normal;border-bottom:1px solid var(--bordure);margin-bottom:16px;padding-bottom:4px">
+        Modifier l'article
+      </h1>
+      
+      <div class="form-group">
+        <label>Titre de la page</label>
+        <input type="text" id="edit-title" placeholder="Titre de l'article..."/>
+      </div>
+
+      <div id="editor-container">
+        <div id="editor-tabs">
+          <div class="editor-tab active" onclick="switchEditorTab('visual')">✏️ Éditeur visuel</div>
+          <div class="editor-tab" onclick="switchEditorTab('html')">🖥️ Code HTML</div>
+          <div class="editor-tab" onclick="switchEditorTab('preview')">👁️ Aperçu</div>
+        </div>
+        <div id="editor-toolbar">
+          <button class="toolbar-btn" onclick="formatText('bold')" title="Gras"><b>G</b></button>
+          <button class="toolbar-btn" onclick="formatText('italic')" title="Italique"><i>I</i></button>
+          <button class="toolbar-btn" onclick="formatText('underline')" title="Souligné"><u>S</u></button>
+          <div class="toolbar-sep"></div>
+          <button class="toolbar-btn" onclick="insertHeading(2)" title="Titre 2">H2</button>
+          <button class="toolbar-btn" onclick="insertHeading(3)" title="Titre 3">H3</button>
+          <div class="toolbar-sep"></div>
+          <button class="toolbar-btn" onclick="formatText('insertUnorderedList')" title="Liste">• Liste</button>
+          <button class="toolbar-btn" onclick="formatText('insertOrderedList')" title="Liste numérotée">1. Liste</button>
+          <div class="toolbar-sep"></div>
+          <button class="toolbar-btn" onclick="insertLink()" title="Lien">🔗</button>
+          <button class="toolbar-btn" onclick="openImageInsert()" title="Image">🖼️</button>
+          <div class="toolbar-sep"></div>
+          <button class="toolbar-btn" onclick="insertInfobox()" title="Infobox">📋 Infobox</button>
+          <button class="toolbar-btn" onclick="insertTemplate('citation')" title="Citation">💬 Citation</button>
+        </div>
+        <div id="editor-visual" contenteditable="true" oninput="syncEditors('visual')"
+             style="min-height:350px;padding:14px;outline:none;border:none"
+             placeholder="Commencez à rédiger l'article ici...">
+        </div>
+        <textarea id="editor-html" oninput="syncEditors('html')" spellcheck="false"
+                  style="min-height:350px;width:100%;padding:14px;border:none;resize:vertical;display:none;font-family:'Courier New',monospace;font-size:13px;background:#1e1e1e;color:#d4d4d4">
+        </textarea>
+        <div id="editor-preview" style="min-height:350px;padding:14px;display:none;background:var(--blanc)">
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <label style="font-family:var(--font-ui);font-size:13px;font-weight:bold">Résumé des modifications</label>
+        <input type="text" id="edit-summary" placeholder="Décrivez brièvement vos changements..." style="width:100%;margin-top:4px;padding:6px 10px;border:1px solid var(--bordure);border-radius:2px;font-family:var(--font-ui);font-size:13px"/>
+      </div>
+
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="submitArticle()">📤 Soumettre au staff</button>
+        <button class="btn" onclick="previewFromEditor()">👁️ Aperçu rapide</button>
+        <button class="btn" onclick="showPage('home')">✖️ Annuler</button>
+      </div>
+    </div>
+
+    <!-- HISTORY PAGE -->
+    <div id="page-history" class="page">
+      <h1 id="article-title" id="history-title" style="font-family:var(--font-main);font-size:24px;font-weight:normal;border-bottom:1px solid var(--bordure);margin-bottom:16px;padding-bottom:4px">
+        Historique des modifications
+      </h1>
+      <div id="history-body"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ====== FOOTER ====== -->
+<div id="footer">
+  <p>
+    BelgesWiki — L'encyclopédie belge libre &nbsp;|&nbsp;
+    <a onclick="openModal('modal-login')">Connexion</a> &nbsp;|&nbsp;
+    <a onclick="openModal('modal-register')">Créer un compte</a> &nbsp;|&nbsp;
+    <a onclick="showPage('home')">Accueil</a>
+  </p>
+  <p style="margin-top:6px">Contenu sous licence <a href="#">CC BY-SA 4.0</a></p>
+</div>
+
+<!-- ====== STAFF BUTTON ====== -->
+<button id="staff-btn" onclick="toggleStaff()" title="Accès staff">⚙️</button>
+
+<!-- ====== STAFF PANEL ====== -->
+<div id="staff-panel">
+  <h2>
+    <span>⚙️ Espace Staff</span>
+    <button onclick="toggleStaff()" style="background:none;border:none;color:#fff;cursor:pointer;font-size:18px">✕</button>
+  </h2>
+  <div id="staff-auth">
+    <p style="font-family:var(--font-ui);font-size:13px;color:#a0a0c0;margin-bottom:14px">
+      Entrez le code d'accès staff pour continuer.
+    </p>
+    <div class="form-group">
+      <label style="color:#a0a0c0">Code d'accès</label>
+      <input type="password" id="staff-code-input" maxlength="4" placeholder="• • • •" oninput="checkStaffCode()"/>
+    </div>
+    <div id="staff-code-error" style="color:var(--accent-staff);font-family:var(--font-ui);font-size:12px;margin-top:6px;display:none">
+      Code incorrect.
+    </div>
+  </div>
+  <div id="staff-content" style="display:none">
+    <div style="padding:14px 20px;border-bottom:1px solid #0f3460;font-family:var(--font-ui);font-size:13px;color:#a0a0c0">
+      ✅ Connecté en tant que staff
+    </div>
+    <div style="padding:14px 20px;font-family:var(--font-ui);font-size:14px;font-weight:bold;color:var(--blanc)">
+      📋 Soumissions en attente
+    </div>
+    <div id="staff-submissions-list">
+      <!-- dynamique -->
+    </div>
+  </div>
+</div>
+
+<!-- ====== LOGIN MODAL ====== -->
+<div class="modal-overlay" id="modal-login">
+  <div class="modal">
+    <h2>🔐 Connexion</h2>
+    <div class="form-group">
+      <label>Pseudonyme</label>
+      <input type="text" id="login-username" placeholder="Votre pseudonyme"/>
+    </div>
+    <div class="form-group">
+      <label>Mot de passe</label>
+      <input type="password" id="login-password" placeholder="Votre mot de passe"/>
+    </div>
+    <div id="login-error" class="error-msg" style="display:none"></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-login')">Annuler</button>
+      <button class="btn btn-primary" onclick="doLogin()">Se connecter</button>
+    </div>
+    <p style="font-family:var(--font-ui);font-size:12px;text-align:center;margin-top:12px;color:var(--gris-moyen)">
+      Pas de compte ? <a style="color:var(--bleu-lien);cursor:pointer" onclick="closeModal('modal-login');openModal('modal-register')">Créer un compte</a>
+    </p>
+  </div>
+</div>
+
+<!-- ====== REGISTER MODAL ====== -->
+<div class="modal-overlay" id="modal-register">
+  <div class="modal">
+    <h2>📝 Créer un compte</h2>
+    <div class="form-group">
+      <label>Pseudonyme</label>
+      <input type="text" id="reg-username" placeholder="Choisissez un pseudonyme"/>
+      <div class="error-msg" id="reg-username-error"></div>
+    </div>
+    <div class="form-group">
+      <label>Mot de passe</label>
+      <input type="password" id="reg-password" placeholder="Choisissez un mot de passe"/>
+    </div>
+    <div class="form-group">
+      <label>Confirmer le mot de passe</label>
+      <input type="password" id="reg-password2" placeholder="Répétez le mot de passe"/>
+      <div class="error-msg" id="reg-pw-error"></div>
+    </div>
+    <div id="reg-error" class="error-msg" style="display:none"></div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-register')">Annuler</button>
+      <button class="btn btn-primary" onclick="doRegister()">Créer le compte</button>
+    </div>
+    <p style="font-family:var(--font-ui);font-size:12px;text-align:center;margin-top:12px;color:var(--gris-moyen)">
+      Déjà un compte ? <a style="color:var(--bleu-lien);cursor:pointer" onclick="closeModal('modal-register');openModal('modal-login')">Se connecter</a>
+    </p>
+  </div>
+</div>
+
+<!-- ====== IMAGE INSERT MODAL ====== -->
+<div class="modal-overlay" id="modal-image">
+  <div class="modal">
+    <h2>🖼️ Insérer une image</h2>
+    <div style="margin-bottom:12px">
+      <label style="font-family:var(--font-ui);font-size:13px;font-weight:bold;display:block;margin-bottom:8px">Depuis votre appareil</label>
+      <div class="upload-zone" onclick="document.getElementById('img-file-input').click()">
+        📁 Cliquez pour choisir une image (JPG, PNG, GIF, WebP)
+        <input type="file" id="img-file-input" accept="image/*" onchange="previewUpload(this)"/>
+      </div>
+      <div id="img-preview" style="margin-top:10px;text-align:center;display:none">
+        <img id="img-preview-img" style="max-height:150px;max-width:100%;border:1px solid var(--bordure)"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>OU URL d'image</label>
+      <input type="text" id="img-url" placeholder="https://exemple.com/image.jpg" oninput="previewUrl(this.value)"/>
+    </div>
+    <div class="form-group">
+      <label>Légende (optionnel)</label>
+      <input type="text" id="img-caption" placeholder="Description de l'image..."/>
+    </div>
+    <div class="form-group">
+      <label>Alignement</label>
+      <select id="img-align">
+        <option value="center">Centré</option>
+        <option value="right">À droite</option>
+        <option value="left">À gauche</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-image')">Annuler</button>
+      <button class="btn btn-primary" onclick="insertImage()">Insérer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== STAFF EDIT MODAL ====== -->
+<div class="modal-overlay" id="modal-staff-edit">
+  <div class="modal" style="max-width:700px;width:95%">
+    <h2>✏️ Modifier avant validation</h2>
+    <div class="form-group">
+      <label>Titre</label>
+      <input type="text" id="staff-edit-title"/>
+    </div>
+    <div class="form-group">
+      <label>Contenu HTML</label>
+      <textarea id="staff-edit-content" style="min-height:300px;width:100%;font-family:'Courier New',monospace;font-size:12px;padding:10px;border:1px solid var(--bordure)"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal('modal-staff-edit')">Annuler</button>
+      <button class="btn btn-green" onclick="saveStaffEdit()">✅ Valider et publier</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== TOAST ====== -->
+<div id="toast"></div>
+
+<script>
+// ============================================================
+// STATE
+// ============================================================
+let DB = {
+  users: [],
+  pages: [],      // { id, title, content, author, status:'pending'|'published', history:[], createdAt, updatedAt }
+  currentUser: null,
+};
+
+let currentPageId = null;
+let currentEditId = null;
+let staffAuthenticated = false;
+let staffEditTarget = null;
+let uploadedImageData = null;
+let currentEditorTab = 'visual';
+
+// Load from localStorage
+function loadDB() {
+  try {
+    const saved = localStorage.getItem('belgeswiki_db');
+    if (saved) DB = JSON.parse(saved);
+    if (!DB.users) DB.users = [];
+    if (!DB.pages) DB.pages = [];
+    if (!DB.currentUser) DB.currentUser = null;
+  } catch(e) { console.log('DB load error', e); }
+}
+
+function saveDB() {
+  try {
+    localStorage.setItem('belgeswiki_db', JSON.stringify(DB));
+  } catch(e) { console.log('DB save error', e); }
+}
+
+function genId() {
+  return Date.now().toString(36) + Math.random().toString(36).substr(2, 5);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+loadDB();
+renderHeader();
+renderHomePage();
+updateStats();
+
+document.getElementById('search-input').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') doSearch();
+});
+
+// ============================================================
+// PAGES / NAVIGATION
+// ============================================================
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('page-' + name);
+  if (el) el.classList.add('active');
+  renderNavTabs(name);
+}
+
+function renderNavTabs(context) {
+  const container = document.getElementById('nav-tabs-inner');
+  let tabs = '';
+  if (context === 'article' && currentPageId) {
+    const page = DB.pages.find(p => p.id === currentPageId);
+    tabs += `<div class="nav-tab active">Article</div>`;
+    if (DB.currentUser) {
+      tabs += `<div class="nav-tab" onclick="openEditPage('${currentPageId}')">Modifier</div>`;
+    }
+    tabs += `<div class="nav-tab" onclick="showHistory('${currentPageId}')">Historique</div>`;
+  } else if (context === 'edit') {
+    tabs += `<div class="nav-tab" onclick="if(currentPageId){viewArticle(currentPageId)}else{showPage('home')}">← Article</div>`;
+    tabs += `<div class="nav-tab active">Modifier</div>`;
+  } else if (context === 'history') {
+    tabs += `<div class="nav-tab" onclick="viewArticle(currentPageId)">Article</div>`;
+    tabs += `<div class="nav-tab" onclick="openEditPage(currentPageId)">Modifier</div>`;
+    tabs += `<div class="nav-tab active">Historique</div>`;
+  } else {
+    tabs += `<div class="nav-tab active">Accueil</div>`;
+  }
+  container.innerHTML = tabs;
+}
+
+// ============================================================
+// HEADER
+// ============================================================
+function renderHeader() {
+  const container = document.getElementById('user-info');
+  const createBtn = document.getElementById('btn-create-page');
+  if (DB.currentUser) {
+    container.innerHTML = `
+      <span style="font-family:var(--font-ui)">👤 <b>${DB.currentUser.username}</b></span>
+      <button class="btn" onclick="doLogout()">Déconnexion</button>
+    `;
+    if (createBtn) createBtn.style.display = 'inline-block';
+  } else {
+    container.innerHTML = `
+      <a onclick="openModal('modal-login')">Connexion</a>
+      <span style="color:var(--gris-clair)">|</span>
+      <a onclick="openModal('modal-register')">Créer un compte</a>
+    `;
+    if (createBtn) createBtn.style.display = 'none';
+  }
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function doRegister() {
+  const username = document.getElementById('reg-username').value.trim();
+  const password = document.getElementById('reg-password').value;
+  const password2 = document.getElementById('reg-password2').value;
+
+  document.getElementById('reg-username-error').textContent = '';
+  document.getElementById('reg-pw-error').textContent = '';
+
+  if (!username || username.length < 2) {
+    document.getElementById('reg-username-error').textContent = 'Pseudonyme trop court (min. 2 caractères).';
+    return;
+  }
+  if (DB.users.find(u => u.username.toLowerCase() === username.toLowerCase())) {
+    document.getElementById('reg-username-error').textContent = 'Ce pseudonyme est déjà pris.';
+    return;
+  }
+  if (!password || password.length < 4) {
+    document.getElementById('reg-pw-error').textContent = 'Mot de passe trop court (min. 4 caractères).';
+    return;
+  }
+  if (password !== password2) {
+    document.getElementById('reg-pw-error').textContent = 'Les mots de passe ne correspondent pas.';
+    return;
+  }
+
+  const user = { id: genId(), username, password, createdAt: new Date().toISOString() };
+  DB.users.push(user);
+  DB.currentUser = user;
+  saveDB();
+  closeModal('modal-register');
+  renderHeader();
+  updateStats();
+  showToast('Compte créé ! Bienvenue, ' + username + ' !', 'success');
+  document.getElementById('reg-username').value = '';
+  document.getElementById('reg-password').value = '';
+  document.getElementById('reg-password2').value = '';
+}
+
+function doLogin() {
+  const username = document.getElementById('login-username').value.trim();
+  const password = document.getElementById('login-password').value;
+  const err = document.getElementById('login-error');
+  err.style.display = 'none';
+
+  const user = DB.users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.password === password);
+  if (!user) {
+    err.style.display = 'block';
+    err.textContent = 'Pseudonyme ou mot de passe incorrect.';
+    return;
+  }
+  DB.currentUser = user;
+  saveDB();
+  closeModal('modal-login');
+  renderHeader();
+  showToast('Bienvenue, ' + user.username + ' !', 'success');
+  document.getElementById('login-username').value = '';
+  document.getElementById('login-password').value = '';
+}
+
+function doLogout() {
+  DB.currentUser = null;
+  saveDB();
+  renderHeader();
+  showPage('home');
+  showToast('Vous êtes déconnecté.', 'info');
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+function doSearch() {
+  const q = document.getElementById('search-input').value.trim().toLowerCase();
+  if (!q) { renderAllPages(); return; }
+
+  const published = DB.pages.filter(p => p.status === 'published');
+  const results = published.filter(p =>
+    p.title.toLowerCase().includes(q) ||
+    p.content.toLowerCase().includes(q)
+  );
+
+  const titleEl = document.getElementById('search-results-title') || document.createElement('h1');
+  const bodyEl = document.getElementById('search-results-body');
+
+  document.querySelector('#page-search-results h1').textContent = results.length
+    ? `Résultats pour « ${document.getElementById('search-input').value.trim()} » — ${results.length} page(s)`
+    : `Aucun résultat pour « ${document.getElementById('search-input').value.trim()} »`;
+
+  if (results.length === 0) {
+    bodyEl.innerHTML = `
+      <p style="font-family:var(--font-ui);font-size:13px;color:var(--gris-moyen);margin:16px 0">
+        Aucun article trouvé. 
+        ${DB.currentUser ? `<a style="color:var(--bleu-lien);cursor:pointer" onclick="openCreatePage()">Créer cet article ?</a>` : `Connectez-vous pour créer cet article.`}
+      </p>
+    `;
+  } else {
+    bodyEl.innerHTML = results.map(p => `
+      <div class="search-result-item">
+        <h3 onclick="viewArticle('${p.id}')">${p.title}</h3>
+        <p>${extractText(p.content).substr(0, 200)}...</p>
+        <p style="font-size:11px;color:var(--gris-moyen);margin-top:4px">Par ${p.author} · ${formatDate(p.updatedAt || p.createdAt)}</p>
+      </div>
+    `).join('');
+  }
+
+  showPage('search-results');
+}
+
+function renderAllPages() {
+  const published = DB.pages.filter(p => p.status === 'published');
+  document.querySelector('#page-search-results h1').textContent = `Toutes les pages (${published.length})`;
+  const bodyEl = document.getElementById('search-results-body');
+
+  if (published.length === 0) {
+    bodyEl.innerHTML = `<p style="font-family:var(--font-ui);font-size:13px;color:var(--gris-moyen);margin:16px 0">Aucun article publié pour l'instant.</p>`;
+  } else {
+    bodyEl.innerHTML = published.map(p => `
+      <div class="search-result-item">
+        <h3 onclick="viewArticle('${p.id}')">${p.title}</h3>
+        <p>${extractText(p.content).substr(0, 180)}...</p>
+        <p style="font-size:11px;color:var(--gris-moyen);margin-top:4px">Par ${p.author} · ${formatDate(p.updatedAt || p.createdAt)}</p>
+      </div>
+    `).join('');
+  }
+
+  showPage('search-results');
+}
+
+function extractText(html) {
+  const tmp = document.createElement('div');
+  tmp.innerHTML = html;
+  return tmp.textContent || tmp.innerText || '';
+}
+
+// ============================================================
+// ARTICLE VIEW
+// ============================================================
+function viewArticle(id) {
+  const page = DB.pages.find(p => p.id === id);
+  if (!page) { showToast('Article introuvable.', 'error'); return; }
+
+  currentPageId = id;
+  document.getElementById('view-article-title').textContent = page.title;
+
+  let statusHtml = '';
+  if (page.status === 'pending') {
+    statusHtml = `<div style="background:#fff3cd;border:1px solid #ffc107;border-radius:2px;padding:8px 12px;font-family:var(--font-ui);font-size:12px;margin-bottom:12px">
+      ⏳ Cet article est <b>en attente de validation</b> par le staff.
+    </div>`;
+  }
+  document.getElementById('view-article-status').innerHTML = statusHtml;
+  document.getElementById('view-article-body').innerHTML = page.content;
+
+  showPage('article');
+}
+
+// ============================================================
+// CREATE / EDIT
+// ============================================================
+function openCreatePage() {
+  if (!DB.currentUser) {
+    openModal('modal-login');
+    showToast('Connectez-vous pour créer une page.', 'info');
+    return;
+  }
+  currentEditId = null;
+  currentPageId = null;
+  document.getElementById('edit-page-title') && (document.getElementById('edit-page-title').textContent = 'Créer une nouvelle page');
+  document.getElementById('edit-title').value = '';
+  document.getElementById('editor-visual').innerHTML = '';
+  document.getElementById('editor-html').value = '';
+  document.getElementById('edit-summary').value = '';
+  switchEditorTab('visual');
+  showPage('edit');
+  renderNavTabs('edit');
+}
+
+function openEditPage(id) {
+  if (!DB.currentUser) {
+    openModal('modal-login');
+    return;
+  }
+  const page = DB.pages.find(p => p.id === id);
+  if (!page) return;
+
+  currentEditId = id;
+  currentPageId = id;
+  document.getElementById('edit-page-title') && (document.getElementById('edit-page-title').textContent = `Modifier : ${page.title}`);
+  document.getElementById('edit-title').value = page.title;
+  document.getElementById('editor-visual').innerHTML = page.content;
+  document.getElementById('editor-html').value = page.content;
+  document.getElementById('edit-summary').value = '';
+  switchEditorTab('visual');
+  showPage('edit');
+  renderNavTabs('edit');
+}
+
+function submitArticle() {
+  if (!DB.currentUser) {
+    openModal('modal-login');
+    return;
+  }
+  const title = document.getElementById('edit-title').value.trim();
+  const content = currentEditorTab === 'html'
+    ? document.getElementById('editor-html').value.trim()
+    : document.getElementById('editor-visual').innerHTML.trim();
+  const summary = document.getElementById('edit-summary').value.trim();
+
+  if (!title) { showToast('Veuillez entrer un titre.', 'error'); return; }
+  if (!content || content === '<br>' || content.length < 10) { showToast('Le contenu est trop court.', 'error'); return; }
+
+  const now = new Date().toISOString();
+
+  if (currentEditId) {
+    // Modification d'un article existant
+    const page = DB.pages.find(p => p.id === currentEditId);
+    if (page) {
+      if (!page.history) page.history = [];
+      page.history.push({
+        date: now,
+        author: DB.currentUser.username,
+        summary: summary || 'Modification',
+        content: page.content,
+        title: page.title,
+      });
+      page.title = title;
+      page.content = content;
+      page.status = 'pending';
+      page.updatedAt = now;
+      saveDB();
+      showToast('Article soumis pour révision !', 'success');
+      viewArticle(currentEditId);
+    }
+  } else {
+    // Nouvel article
+    const page = {
+      id: genId(),
+      title,
+      content,
+      author: DB.currentUser.username,
+      status: 'pending',
+      history: [],
+      createdAt: now,
+      updatedAt: now,
+    };
+    if (summary) {
+      page.history.push({ date: now, author: DB.currentUser.username, summary: 'Création de la page', content: '', title: '' });
+    }
+    DB.pages.push(page);
+    currentPageId = page.id;
+    saveDB();
+    updateStats();
+    showToast('Article soumis pour validation par le staff !', 'success');
+    viewArticle(page.id);
+  }
+
+  renderHomePage();
+  updateStats();
+}
+
+// ============================================================
+// EDITOR
+// ============================================================
+function switchEditorTab(tab) {
+  currentEditorTab = tab;
+  const visual = document.getElementById('editor-visual');
+  const html = document.getElementById('editor-html');
+  const preview = document.getElementById('editor-preview');
+  const toolbar = document.getElementById('editor-toolbar');
+  const tabs = document.querySelectorAll('.editor-tab');
+
+  tabs.forEach((t, i) => {
+    t.classList.toggle('active', ['visual','html','preview'][i] === tab);
+  });
+
+  if (tab === 'visual') {
+    visual.style.display = 'block';
+    html.style.display = 'none';
+    preview.style.display = 'none';
+    toolbar.style.display = 'flex';
+    // sync html -> visual
+    if (html.value) visual.innerHTML = html.value;
+  } else if (tab === 'html') {
+    visual.style.display = 'none';
+    html.style.display = 'block';
+    preview.style.display = 'none';
+    toolbar.style.display = 'none';
+    // sync visual -> html
+    html.value = visual.innerHTML;
+  } else if (tab === 'preview') {
+    visual.style.display = 'none';
+    html.style.display = 'none';
+    preview.style.display = 'block';
+    toolbar.style.display = 'none';
+    // Build preview
+    const content = currentEditorTab === 'html' ? html.value : visual.innerHTML;
+    preview.innerHTML = `
+      <h1 style="font-family:var(--font-main);font-size:24px;font-weight:normal;border-bottom:1px solid var(--bordure);margin-bottom:12px;padding-bottom:4px">
+        ${document.getElementById('edit-title').value || '(Sans titre)'}
+      </h1>
+      <div style="font-family:var(--font-main)">${visual.innerHTML}</div>
+    `;
+  }
+}
+
+function syncEditors(source) {
+  // Real-time sync
+}
+
+function formatText(cmd) {
+  document.getElementById('editor-visual').focus();
+  document.execCommand(cmd, false, null);
+}
+
+function insertHeading(level) {
+  document.getElementById('editor-visual').focus();
+  document.execCommand('formatBlock', false, 'h' + level);
+}
+
+function insertLink() {
+  const url = prompt('URL du lien :');
+  if (url) {
+    document.getElementById('editor-visual').focus();
+    document.execCommand('createLink', false, url);
+  }
+}
+
+function insertInfobox() {
+  const html = `<div class="infobox">
+  <div class="infobox-title">Infobox</div>
+  <table><tbody>
+    <tr><td>Champ 1</td><td>Valeur 1</td></tr>
+    <tr><td>Champ 2</td><td>Valeur 2</td></tr>
+    <tr><td>Champ 3</td><td>Valeur 3</td></tr>
+  </tbody></table>
+</div>`;
+  insertHtmlAtCursor(html);
+}
+
+function insertTemplate(type) {
+  if (type === 'citation') {
+    const html = `<blockquote style="border-left:3px solid var(--gris-clair);margin:10px 0;padding:6px 14px;color:var(--gris-fonce);font-style:italic">Citation ici — <cite>Source</cite></blockquote>`;
+    insertHtmlAtCursor(html);
+  }
+}
+
+function insertHtmlAtCursor(html) {
+  const editor = document.getElementById('editor-visual');
+  editor.focus();
+  const sel = window.getSelection();
+  if (sel.rangeCount) {
+    const range = sel.getRangeAt(0);
+    range.deleteContents();
+    const div = document.createElement('div');
+    div.innerHTML = html;
+    const frag = document.createDocumentFragment();
+    let node, lastNode;
+    while ((node = div.firstChild)) {
+      lastNode = frag.appendChild(node);
+    }
+    range.insertNode(frag);
+    if (lastNode) {
+      const newRange = range.cloneRange();
+      newRange.setStartAfter(lastNode);
+      newRange.collapse(true);
+      sel.removeAllRanges();
+      sel.addRange(newRange);
+    }
+  } else {
+    editor.innerHTML += html;
+  }
+}
+
+function previewFromEditor() {
+  switchEditorTab('preview');
+  currentEditorTab = 'preview';
+}
+
+// ============================================================
+// IMAGE INSERT
+// ============================================================
+function openImageInsert() {
+  uploadedImageData = null;
+  document.getElementById('img-url').value = '';
+  document.getElementById('img-caption').value = '';
+  document.getElementById('img-preview').style.display = 'none';
+  openModal('modal-image');
+}
+
+function previewUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    uploadedImageData = e.target.result;
+    document.getElementById('img-preview-img').src = uploadedImageData;
+    document.getElementById('img-preview').style.display = 'block';
+  };
+  reader.readAsDataURL(file);
+}
+
+function previewUrl(url) {
+  if (url && url.startsWith('http')) {
+    document.getElementById('img-preview-img').src = url;
+    document.getElementById('img-preview').style.display = 'block';
+  }
+}
+
+function insertImage() {
+  const url = uploadedImageData || document.getElementById('img-url').value.trim();
+  const caption = document.getElementById('img-caption').value.trim();
+  const align = document.getElementById('img-align').value;
+
+  if (!url) { showToast('Aucune image sélectionnée.', 'error'); return; }
+
+  let style = 'max-width:100%;height:auto;display:block;margin:8px auto;';
+  if (align === 'right') style = 'float:right;max-width:300px;height:auto;margin:0 0 10px 14px;';
+  if (align === 'left') style = 'float:left;max-width:300px;height:auto;margin:0 14px 10px 0;';
+
+  let html = `<figure style="margin:10px 0;display:${align==='center'?'block':'inline-block'};text-align:center">
+    <img src="${url}" alt="${caption}" style="${style}" />`;
+  if (caption) html += `<figcaption style="font-size:12px;color:var(--gris-moyen);font-family:var(--font-ui);font-style:italic;margin-top:4px">${caption}</figcaption>`;
+  html += `</figure>`;
+
+  insertHtmlAtCursor(html);
+  closeModal('modal-image');
+}
+
+// ============================================================
+// HISTORY
+// ============================================================
+function showHistory(id) {
+  const page = DB.pages.find(p => p.id === id);
+  if (!page) return;
+  currentPageId = id;
+
+  document.getElementById('history-title') && (document.getElementById('history-title').textContent = `Historique : ${page.title}`);
+
+  const body = document.getElementById('history-body');
+  const history = page.history || [];
+
+  if (history.length === 0) {
+    body.innerHTML = `
+      <p style="font-family:var(--font-ui);font-size:13px;color:var(--gris-moyen)">
+        Aucune modification enregistrée.
+      </p>
+      <div class="history-entry">
+        <span class="date">${formatDate(page.createdAt)}</span> —
+        <span class="user">${page.author}</span>
+        <span class="comment"> — Création de la page</span>
+      </div>
+    `;
+  } else {
+    const allEntries = [
+      ...history.map(h => ({...h, isCurrent: false})),
+      { date: page.updatedAt || page.createdAt, author: page.author, summary: 'Version actuelle', isCurrent: true }
+    ].reverse();
+
+    body.innerHTML = `
+      <p style="font-family:var(--font-ui);font-size:13px;color:var(--gris-moyen);margin-bottom:14px">
+        ${allEntries.length} version(s) enregistrée(s).
+      </p>
+      ${allEntries.map((h, i) => `
+        <div class="history-entry">
+          <span class="date">${formatDate(h.date)}</span> —
+          <span class="user">${h.author}</span>
+          <span class="comment"> — ${h.summary || 'Modification'}</span>
+          ${h.isCurrent ? '<span class="badge badge-published" style="margin-left:6px">Version actuelle</span>' : ''}
+          ${!h.isCurrent && h.content ? `<button class="btn" style="padding:1px 6px;font-size:11px;margin-left:8px" onclick="restoreVersion(${i})">Restaurer</button>` : ''}
+        </div>
+      `).join('')}
+    `;
+  }
+
+  showPage('history');
+  renderNavTabs('history');
+}
+
+function restoreVersion(idx) {
+  if (!DB.currentUser) { showToast('Connectez-vous pour restaurer.', 'error'); return; }
+  const page = DB.pages.find(p => p.id === currentPageId);
+  if (!page) return;
+
+  const history = [...(page.history || [])].reverse();
+  const version = history[idx];
+  if (!version || !version.content) return;
+
+  if (!confirm('Restaurer cette version ?')) return;
+
+  const now = new Date().toISOString();
+  page.history.push({
+    date: now,
+    author: DB.currentUser.username,
+    summary: `Restauration d'une version précédente`,
+    content: page.content,
+    title: page.title,
+  });
+  page.content = version.content;
+  page.title = version.title || page.title;
+  page.status = 'pending';
+  page.updatedAt = now;
+  saveDB();
+  showToast('Version restaurée et soumise pour validation.', 'success');
+  showHistory(currentPageId);
+}
+
+// ============================================================
+// HOME PAGE
+// ============================================================
+function renderHomePage() {
+  const published = DB.pages.filter(p => p.status === 'published');
+  const recent = [...published].sort((a, b) => new Date(b.updatedAt || b.createdAt) - new Date(a.updatedAt || a.createdAt)).slice(0, 8);
+
+  const list = document.getElementById('home-recent-list');
+  if (!list) return;
+
+  if (recent.length === 0) {
+    list.innerHTML = `<p style="color:var(--gris-moyen);text-align:center;padding:16px 0;font-family:var(--font-ui);font-size:13px">Aucun article publié. Soyez le premier à contribuer !</p>`;
+  } else {
+    list.innerHTML = recent.map(p => `
+      <div class="article-link" onclick="viewArticle('${p.id}')">
+        <span>📄 ${p.title}</span>
+        <span style="color:var(--gris-moyen);font-size:11px">${formatDate(p.updatedAt || p.createdAt)}</span>
+      </div>
+    `).join('');
+  }
+}
+
+function updateStats() {
+  const published = DB.pages.filter(p => p.status === 'published').length;
+  const pending = DB.pages.filter(p => p.status === 'pending').length;
+  const users = DB.users.length;
+  
+  const sp = document.getElementById('stat-published');
+  const spd = document.getElementById('stat-pending');
+  const su = document.getElementById('stat-users');
+  if (sp) sp.textContent = published;
+  if (spd) spd.textContent = pending;
+  if (su) su.textContent = users;
+}
+
+// ============================================================
+// STAFF
+// ============================================================
+const STAFF_CODE = '1828';
+
+function toggleStaff() {
+  const panel = document.getElementById('staff-panel');
+  const isOpen = panel.classList.contains('open');
+  if (!isOpen) {
+    panel.classList.add('open');
+    if (staffAuthenticated) renderStaffSubmissions();
+    setTimeout(() => document.getElementById('staff-code-input').focus(), 100);
+  } else {
+    panel.classList.remove('open');
+  }
+}
+
+function checkStaffCode() {
+  const code = document.getElementById('staff-code-input').value;
+  const error = document.getElementById('staff-code-error');
+  
+  if (code.length < 4) {
+    error.style.display = 'none';
+    return;
+  }
+
+  if (code === STAFF_CODE) {
+    staffAuthenticated = true;
+    document.getElementById('staff-auth').style.display = 'none';
+    document.getElementById('staff-content').style.display = 'block';
+    error.style.display = 'none';
+    renderStaffSubmissions();
+  } else {
+    error.style.display = 'block';
+    document.getElementById('staff-code-input').value = '';
+    setTimeout(() => { error.style.display = 'none'; }, 2000);
+  }
+}
+
+function renderStaffSubmissions() {
+  const list = document.getElementById('staff-submissions-list');
+  const pending = DB.pages.filter(p => p.status === 'pending');
+
+  if (pending.length === 0) {
+    list.innerHTML = `<p style="font-family:var(--font-ui);font-size:13px;color:#a0a0c0;padding:0 20px 20px">Aucune soumission en attente.</p>`;
+    return;
+  }
+
+  list.innerHTML = pending.map(p => `
+    <div class="submission-card">
+      <h4>${p.title}</h4>
+      <p>Par <b>${p.author}</b> · ${formatDate(p.updatedAt || p.createdAt)}</p>
+      <p style="max-height:60px;overflow:hidden">${extractText(p.content).substr(0, 150)}...</p>
+      <div class="submission-actions">
+        <button class="btn-staff btn-accept" onclick="staffAccept('${p.id}')">✅ Valider</button>
+        <button class="btn-staff btn-edit-staff" onclick="staffEditModal('${p.id}')">✏️ Modifier</button>
+        <button class="btn-staff btn-reject" onclick="staffReject('${p.id}')">❌ Refuser</button>
+        <button class="btn-staff" style="background:#16213e;color:#a0a0c0;border:1px solid #0f3460" onclick="viewArticle('${p.id}');toggleStaff()">👁️ Voir</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function staffAccept(id) {
+  const page = DB.pages.find(p => p.id === id);
+  if (!page) return;
+  page.status = 'published';
+  saveDB();
+  updateStats();
+  renderStaffSubmissions();
+  renderHomePage();
+  showToast(`"${page.title}" publié !`, 'success');
+}
+
+function staffReject(id) {
+  const page = DB.pages.find(p => p.id === id);
+  if (!page) return;
+  if (!confirm(`Refuser et supprimer "${page.title}" ?`)) return;
+  DB.pages = DB.pages.filter(p => p.id !== id);
+  saveDB();
+  updateStats();
+  renderStaffSubmissions();
+  showToast('Article refusé et supprimé.', 'info');
+}
+
+function staffEditModal(id) {
+  const page = DB.pages.find(p => p.id === id);
+  if (!page) return;
+  staffEditTarget = id;
+  document.getElementById('staff-edit-title').value = page.title;
+  document.getElementById('staff-edit-content').value = page.content;
+  openModal('modal-staff-edit');
+}
+
+function saveStaffEdit() {
+  const page = DB.pages.find(p => p.id === staffEditTarget);
+  if (!page) return;
+  page.title = document.getElementById('staff-edit-title').value.trim() || page.title;
+  page.content = document.getElementById('staff-edit-content').value;
+  page.status = 'published';
+  page.updatedAt = new Date().toISOString();
+  if (!page.history) page.history = [];
+  page.history.push({ date: new Date().toISOString(), author: 'Staff', summary: 'Modification et validation par le staff', content: page.content, title: page.title });
+  saveDB();
+  updateStats();
+  closeModal('modal-staff-edit');
+  renderStaffSubmissions();
+  renderHomePage();
+  showToast(`"${page.title}" modifié et publié !`, 'success');
+}
+
+// ============================================================
+// UTILITIES
+// ============================================================
+function formatDate(isoString) {
+  if (!isoString) return '—';
+  const d = new Date(isoString);
+  return d.toLocaleDateString('fr-BE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+
+let toastTimer;
+function showToast(msg, type = 'info') {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.className = 'show ' + type;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.className = ''; }, 3000);
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', function(e) {
+    if (e.target === overlay) overlay.classList.remove('open');
+  });
+});
+
+// Close staff on escape
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+    document.getElementById('staff-panel').classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>
